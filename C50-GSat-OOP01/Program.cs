@@ -4,6 +4,8 @@
     {
 
     }
+
+    #region Q1
     // Question 1
     public struct DeliveryAddress
     {
@@ -23,4 +25,7 @@
     // b) What happens when a Customer variable is copied into another variable and one variable modifies the object?
     // Customer is a class, which is a reference type. When we copy a class variable, we copy the reference, not the actual object.
     // Both variables refer to the same object, so modifying the object through one variable affects the other.
+
+    #endregion
+
 }
