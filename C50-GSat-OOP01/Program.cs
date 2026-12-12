@@ -8,19 +8,23 @@ class prog
 {
     static void Main(string[] args)
     {
+        #region Q3 practical
         // Q3 Practical
         // Create one DeliveryAddress value, copy it into a second variable, modify the copy, and print both values to prove that 
         // the original did not change.
 
-        DeliveryAddress address1 = new DeliveryAddress("Cairo", "Tahrir Street", 15);
-        DeliveryAddress address2 = address1;
+        //DeliveryAddress address1 = new DeliveryAddress("Cairo", "Tahrir Street", 15);
+        //DeliveryAddress address2 = address1;
 
-        address2.City = "Alexandria";
-        address2.Street = "Makram Ebeid Street";
-        address2.BuildingNumber = 20;
+        //address2.City = "Alexandria";
+        //address2.Street = "Makram Ebeid Street";
+        //address2.BuildingNumber = 20;
 
-        Console.WriteLine("Original: " + address1.GetFullAddress());
-        Console.WriteLine("Copy: " + address2.GetFullAddress());
+        //Console.WriteLine("Original: " + address1.GetFullAddress());
+        //Console.WriteLine("Copy: " + address2.GetFullAddress()); 
+        #endregion
+
+
     }
 
     #region Q1
@@ -77,8 +81,7 @@ class prog
     • BuildingNumber of type int. 
     • A constructor that initializes all fields.
     • A GetFullAddress() method that returns the complete address as one string. 
-    Create one DeliveryAddress value, copy it into a second variable, modify the copy, and print both values to prove that
-    original did not change.
+    
     */
 
     public struct DeliveryAddress
@@ -97,6 +100,110 @@ class prog
         public string GetFullAddress()
         {
             return $"{BuildingNumber} {Street}, {City}";
+        }
+    }
+
+    #endregion
+
+    #region 2.Ceate a Shipment struct 
+    public struct Shipment
+    {
+        // Private Fields
+        private string _trackingCode;
+        private string _description;
+        private double _weight;
+
+        // Properties
+        public string TrackingCode
+        {
+            get { return _trackingCode; }
+        }
+
+        public string Description
+        {
+            get { return _description; }
+            set
+            {
+                if (!string.IsNullOrWhiteSpace(value))
+                {
+                    _description = value;
+                }
+            }
+        }
+
+        public double Weight
+        {
+            get { return _weight; }
+            set
+            {
+                if (value > 0)
+                {
+                    _weight = value;
+                }
+            }
+        }
+
+        public decimal DeliveryFee { get; private set; }
+
+        public DeliveryAddress Destination { get; set; }
+
+        // Calculated Property
+        public decimal EstimatedCost
+        {
+            get { return DeliveryFee + ((decimal)Weight * 5m); }
+        }
+
+        // Constructor 1
+        public Shipment(string trackingCode)
+            : this(trackingCode, "Unknown", 1, 50m, default)
+        {
+        }
+
+        // Constructor 2
+        public Shipment(
+            string trackingCode,
+            string description,
+            double weight,
+            decimal deliveryFee,
+            DeliveryAddress destination)
+        {
+            if (string.IsNullOrWhiteSpace(trackingCode))
+                throw new ArgumentException("Invalid Tracking Code");
+
+            if (string.IsNullOrWhiteSpace(description))
+                throw new ArgumentException("Invalid Description");
+
+            if (weight <= 0)
+                throw new ArgumentException("Weight must be greater than 0");
+
+            if (deliveryFee <= 0)
+                throw new ArgumentException("Delivery Fee must be greater than 0");
+
+            _trackingCode = trackingCode;
+            _description = description;
+            _weight = weight;
+            DeliveryFee = deliveryFee;
+            Destination = destination;
+        }
+
+        // Update Delivery Fee
+        public void UpdateDeliveryFee(decimal newFee)
+        {
+            if (newFee > 0)
+            {
+                DeliveryFee = newFee;
+            }
+        }
+
+        // Print Shipment
+        public void PrintShipment()
+        {
+            Console.WriteLine("Tracking Code: " + TrackingCode);
+            Console.WriteLine("Description: " + Description);
+            Console.WriteLine("Weight: " + Weight + " KG");
+            Console.WriteLine("Delivery Fee: " + DeliveryFee + " EGP");
+            Console.WriteLine("Destination: " + Destination.GetFullAddress());
+            Console.WriteLine("Estimated Cost: " + EstimatedCost + " EGP");
         }
     }
 
