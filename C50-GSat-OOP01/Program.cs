@@ -208,4 +208,82 @@ class prog
     }
 
     #endregion
+
+    #region 5. Create a DeliveryCenter struct 
+    public struct DeliveryCenter
+    {
+        private Shipment[] _shipments;
+
+        // Constructor
+        public DeliveryCenter()
+        {
+            _shipments = new Shipment[10];
+        }
+
+        // Integer Indexer
+        public Shipment this[int index]
+        {
+            get
+            {
+                if (_shipments != null &&
+                    index >= 0 && index < _shipments.Length)
+                {
+                    return _shipments[index];
+                }
+
+                return default;
+            }
+
+            set
+            {
+                if (_shipments != null &&
+                    index >= 0 && index < _shipments.Length)
+                {
+                    _shipments[index] = value;
+                }
+            }
+        }
+
+        // String Indexer
+        public Shipment this[string trackingCode]
+        {
+            get
+            {
+                if (_shipments == null)
+                    return default;
+
+                for (int i = 0; i < _shipments.Length; i++)
+                {
+                    if (_shipments[i].TrackingCode == trackingCode)
+                    {
+                        return _shipments[i];
+                    }
+                }
+
+                return default;
+            }
+        }
+
+        // Add Shipment
+        public bool AddShipment(Shipment shipment)
+        {
+            if (_shipments == null)
+            {
+                _shipments = new Shipment[10];
+            }
+
+            for (int i = 0; i < _shipments.Length; i++)
+            {
+                if (string.IsNullOrWhiteSpace(_shipments[i].TrackingCode))
+                {
+                    _shipments[i] = shipment;
+                    return true;
+                }
+            }
+
+            return false;
+        }
+    }
+
+    #endregion
 }
