@@ -24,8 +24,113 @@ class prog
         //Console.WriteLine("Copy: " + address2.GetFullAddress()); 
         #endregion
 
+        #region 6. In Main, build a Console Application
+        // Create Delivery Center
+        DeliveryCenter center = new DeliveryCenter();
 
-    }
+        // Read 3 Shipments
+        for (int i = 0; i < 3; i++)
+        {
+            Console.WriteLine($"\nEnter Shipment {i + 1} Data");
+
+            Console.Write("Tracking Code: ");
+            string trackingCode = Console.ReadLine();
+
+            Console.Write("Description: ");
+            string description = Console.ReadLine();
+
+            Console.Write("Weight: ");
+            double weight = Convert.ToDouble(Console.ReadLine());
+
+            Console.Write("Delivery Fee: ");
+            decimal deliveryFee = Convert.ToDecimal(Console.ReadLine());
+
+            Console.Write("City: ");
+            string city = Console.ReadLine();
+
+            Console.Write("Street: ");
+            string street = Console.ReadLine();
+
+            Console.Write("Building Number: ");
+            int buildingNumber = Convert.ToInt32(Console.ReadLine());
+
+            // Create Address
+            DeliveryAddress address =
+                new DeliveryAddress(city, street, buildingNumber);
+
+            // Create Shipment
+            Shipment shipment = new Shipment(
+                trackingCode,
+                description,
+                weight,
+                deliveryFee,
+                address
+            );
+
+            // Add Shipment
+            bool added = center.AddShipment(shipment);
+
+            if (added)
+            {
+                Console.WriteLine("Shipment added successfully.");
+            }
+            else
+            {
+                Console.WriteLine("Delivery Center is full.");
+            }
+        }
+
+        // Print All Shipments
+        Console.WriteLine("\n===== All Shipments =====");
+
+        for (int i = 0; i < 3; i++)
+        {
+            Console.WriteLine($"\nShipment {i + 1}");
+
+            center[i].PrintShipment();
+        }
+
+        // Search Using Tracking Code
+        Console.Write("\nEnter a tracking code to search: ");
+
+        string searchCode = Console.ReadLine();
+
+        Shipment found = center[searchCode];
+
+        if (!string.IsNullOrWhiteSpace(found.TrackingCode))
+        {
+            Console.WriteLine("\nShipment Found:");
+
+            found.PrintShipment();
+        }
+        else
+        {
+            Console.WriteLine("Shipment not found.");
+        }
+
+        // Struct Copy Test
+        Console.WriteLine("\n===== Struct Copy Test =====");
+
+        DeliveryAddress original =
+            new DeliveryAddress("Cairo", "Tahrir Street", 15);
+
+        DeliveryAddress copied = original;
+
+        copied.City = "Cairo";
+        copied.Street = "Makram Ebeid Street";
+        copied.BuildingNumber = 20;
+
+        Console.WriteLine("Original Address: " +
+            original.GetFullAddress());
+
+        Console.WriteLine("Copied Address: " +
+            copied.GetFullAddress());
+    } 
+    #endregion
+}
+
+
+
 
     #region Q1
     // Question 1
@@ -286,4 +391,3 @@ class prog
     }
 
     #endregion
-}
