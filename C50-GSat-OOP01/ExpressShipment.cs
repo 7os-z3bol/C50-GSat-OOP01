@@ -1,12 +1,14 @@
-﻿using C50_GSat_OOP01;
-using System;
+﻿using System;
 
 namespace C50_GSat_OOP01
 {
-    public class ExpressShipment : Shipment
+    public class ExpressShipment : Shipment, ITrackable, IInsurable
     {
+        #region Fields
         private decimal _extraFee;
+        #endregion
 
+        #region Properties
         public decimal ExtraFee
         {
             get { return _extraFee; }
@@ -16,15 +18,18 @@ namespace C50_GSat_OOP01
                     _extraFee = value;
             }
         }
+        #endregion
 
-        // constructor chaining: base(...) -> Shipment
+        #region Constructors
         public ExpressShipment(string trackingCode, string description, decimal weight,
                                decimal deliveryFee, DeliveryAddress destination, decimal extraFee)
             : base(trackingCode, description, weight, deliveryFee, destination)
         {
             ExtraFee = extraFee;
         }
+        #endregion
 
+        #region Shipment Implementation
         public override string ShipmentTypeName
         {
             get { return "Express Shipment"; }
@@ -33,7 +38,7 @@ namespace C50_GSat_OOP01
         // DeliveryFee + (Weight x 5) + ExtraFee
         public override decimal EstimatedCost
         {
-            get { return base.EstimatedCost + ExtraFee; }
+            get { return CalculateBaseCost() + ExtraFee; }
         }
 
         public override void PrintShipment()
@@ -47,5 +52,21 @@ namespace C50_GSat_OOP01
             PrintLine("Extra Fee", $"{ExtraFee} EGP");
             PrintLine("Estimated Cost", $"{EstimatedCost} EGP");
         }
+        #endregion
+
+        #region ITrackable Implementation
+        public string GetTrackingStatus()
+        {
+            return $"Shipment {TrackingCode} is Out for Delivery.";
+        }
+        #endregion
+
+        #region IInsurable Implementation
+        // 8% of EstimatedCost
+        public decimal CalculateInsurance()
+        {
+            return EstimatedCost * 0.08m;
+        }
+        #endregion
     }
 }

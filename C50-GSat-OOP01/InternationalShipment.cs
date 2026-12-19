@@ -3,11 +3,14 @@ using System;
 
 namespace C50_GSat_OOP01
 {
-    public class InternationalShipment : Shipment
+    public class InternationalShipment : Shipment, ITrackable, IInsurable
     {
+        #region Fields
         private string _destinationCountry = "Unknown";
         private decimal _customsFee;
+        #endregion
 
+        #region Properties
         public string DestinationCountry
         {
             get { return _destinationCountry; }
@@ -27,8 +30,9 @@ namespace C50_GSat_OOP01
                     _customsFee = value;
             }
         }
+        #endregion
 
-        // constructor chaining: base(...) -> Shipment
+        #region Constructors
         public InternationalShipment(string trackingCode, string description, decimal weight,
                                      decimal deliveryFee, DeliveryAddress destination,
                                      string destinationCountry, decimal customsFee)
@@ -37,7 +41,9 @@ namespace C50_GSat_OOP01
             DestinationCountry = destinationCountry;
             CustomsFee = customsFee;
         }
+        #endregion
 
+        #region Shipment Implementation
         public override string ShipmentTypeName
         {
             get { return "International Shipment"; }
@@ -46,7 +52,7 @@ namespace C50_GSat_OOP01
         // DeliveryFee + (Weight x 5) + CustomsFee
         public override decimal EstimatedCost
         {
-            get { return base.EstimatedCost + CustomsFee; }
+            get { return CalculateBaseCost() + CustomsFee; }
         }
 
         public override void PrintShipment()
@@ -62,8 +68,9 @@ namespace C50_GSat_OOP01
             PrintLine("Customs Fee", $"{CustomsFee} EGP", w);
             PrintLine("Estimated Cost", $"{EstimatedCost} EGP", w);
         }
+        #endregion
 
-        // virtual method: can be overridden by PriorityInternationalShipment
+        #region Customs Report (virtual - from Assignment 03)
         public virtual void GenerateCustomsReport()
         {
             Console.WriteLine($"Customs Report - {TrackingCode}");
@@ -71,5 +78,21 @@ namespace C50_GSat_OOP01
             Console.WriteLine($"Customs Fee         : {CustomsFee} EGP");
             Console.WriteLine("Status              : Standard customs processing");
         }
+        #endregion
+
+        #region ITrackable Implementation
+        public string GetTrackingStatus()
+        {
+            return $"Shipment {TrackingCode} has been Delivered.";
+        }
+        #endregion
+
+        #region IInsurable Implementation
+        // 12% of EstimatedCost
+        public decimal CalculateInsurance()
+        {
+            return EstimatedCost * 0.12m;
+        }
+        #endregion
     }
 }

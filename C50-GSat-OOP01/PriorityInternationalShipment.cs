@@ -1,10 +1,11 @@
 ﻿using C50_GSat_OOP01;
 
+
 namespace C50_GSat_OOP01
 {
     public class PriorityInternationalShipment : InternationalShipment
     {
-        // constructor chaining: base(...) -> InternationalShipment -> Shipment
+        #region Constructors
         public PriorityInternationalShipment(string trackingCode, string description, decimal weight,
                                              decimal deliveryFee, DeliveryAddress destination,
                                              string destinationCountry, decimal customsFee)
@@ -12,8 +13,10 @@ namespace C50_GSat_OOP01
                    destinationCountry, customsFee)
         {
         }
+        #endregion
 
-        // SEALED METHOD: this override cannot be overridden again by any child class.
+        #region Sealed Method
+        // The override is sealed: no child class can override it again.
         public sealed override void GenerateCustomsReport()
         {
             Console.WriteLine($"Priority Customs Report - {TrackingCode}");
@@ -21,5 +24,6 @@ namespace C50_GSat_OOP01
             Console.WriteLine($"Customs Fee         : {CustomsFee} EGP");
             Console.WriteLine("Status              : Priority clearance (fast track)");
         }
+        #endregion
     }
 }

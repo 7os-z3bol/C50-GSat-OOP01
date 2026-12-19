@@ -5,10 +5,13 @@ namespace C50_GSat_OOP01
 {
     public class DeliveryCenter
     {
+        #region Fields
         private const int Capacity = 20;
         private readonly Shipment[] _shipments = new Shipment[Capacity];
         private string _centerName = "Unnamed Center";
+        #endregion
 
+        #region Properties
         public string CenterName
         {
             get { return _centerName; }
@@ -19,10 +22,11 @@ namespace C50_GSat_OOP01
             }
         }
 
-        // AGGREGATION: the Driver is created outside and only assigned to the center.
-        // It can exist independently of the DeliveryCenter.
+        // Aggregation: the Driver exists independently of the center.
         public Driver Driver { get; set; }
+        #endregion
 
+        #region Constructors
         public DeliveryCenter()
         {
         }
@@ -31,8 +35,9 @@ namespace C50_GSat_OOP01
         {
             CenterName = centerName;
         }
+        #endregion
 
-        // ---- integer indexer ----
+        #region Indexers
         public Shipment this[int index]
         {
             get
@@ -51,7 +56,6 @@ namespace C50_GSat_OOP01
             }
         }
 
-        // ---- string indexer ----
         public Shipment this[string trackingCode]
         {
             get
@@ -60,7 +64,9 @@ namespace C50_GSat_OOP01
                 return position >= 0 ? _shipments[position] : null;
             }
         }
+        #endregion
 
+        #region Add / Remove
         public bool AddShipment(Shipment shipment)
         {
             if (shipment == null)
@@ -86,8 +92,9 @@ namespace C50_GSat_OOP01
             _shipments[position] = null;
             return true;
         }
+        #endregion
 
-        // Dynamic binding: just call PrintShipment() - no manual type-checking.
+        #region Printing
         public void PrintAllShipments()
         {
             foreach (Shipment shipment in _shipments)
@@ -95,13 +102,25 @@ namespace C50_GSat_OOP01
                 if (shipment == null)
                     continue;
 
-                Console.WriteLine(new string('-', 42));
                 Console.WriteLine();
                 shipment.PrintShipment();
                 Console.WriteLine();
+                Console.WriteLine(new string('-', 42));
             }
         }
 
+        // Loops through all shipments and prints their status using ITrackable.
+        public void PrintTrackingStatuses()
+        {
+            foreach (Shipment shipment in _shipments)
+            {
+                if (shipment is ITrackable trackable)
+                    DeliveryReport.PrintShipment(trackable);
+            }
+        }
+        #endregion
+
+        #region Private Helpers
         private int FindPosition(string trackingCode)
         {
             for (int i = 0; i < Capacity; i++)
@@ -114,5 +133,6 @@ namespace C50_GSat_OOP01
             }
             return -1;
         }
+        #endregion
     }
 }

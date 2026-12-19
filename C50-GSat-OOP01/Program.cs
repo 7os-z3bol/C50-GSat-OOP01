@@ -1,109 +1,97 @@
 ﻿using C50_GSat_OOP01;
 using System;
 
-namespace Assignment03
+namespace C50_GSat_OOP01
 {
     internal class Program
     {
         static void Main(string[] args)
         {
-            // a. Create a Driver.
-            Driver driver = new Driver(1, "Ahmed Mohamed", "01012345678");
-
-            // b. Create a DeliveryCenter.
-            DeliveryCenter center = new DeliveryCenter("Cairo Center");
-
-            // c. Assign the Driver to the DeliveryCenter (aggregation).
-            center.Driver = driver;
-
-            // d. Create one StandardShipment.
+            #region a, b, c - Create the shipments
+            // a. Create one StandardShipment.
             StandardShipment standard = new StandardShipment(
                 "SH001", "Laptop", 3, 80, new DeliveryAddress("Cairo", "Tahrir Street", 15));
 
-            // e. Create one ExpressShipment.
+            // b. Create one ExpressShipment.
             ExpressShipment express = new ExpressShipment(
                 "SH002", "Mobile Phone", 2, 60, new DeliveryAddress("Giza", "Pyramids Road", 7), 30);
 
-            // f. Create one InternationalShipment.
+            // c. Create one InternationalShipment.
             InternationalShipment international = new InternationalShipment(
                 "SH003", "Television", 8, 120, new DeliveryAddress("Alexandria", "Corniche Road", 3),
                 "Germany", 100);
+            #endregion
 
-            // g. Add all shipments to the DeliveryCenter.
+            #region d - Add all shipments to the DeliveryCenter
+            DeliveryCenter center = new DeliveryCenter("Cairo Center");
+            center.Driver = new Driver(1, "Ahmed Mohamed", "01012345678");
+
             center.AddShipment(standard);
             center.AddShipment(express);
             center.AddShipment(international);
+            #endregion
 
-            // h. Print all shipments using PrintAllShipments().
+            #region e - Print all shipment details
             PrintLine('=');
             Console.WriteLine("Delivery Center");
             PrintLine('=');
-            Console.WriteLine();
-            Console.WriteLine($"Driver : {center.Driver?.FullName ?? "Not assigned"}");
-            Console.WriteLine();
             center.PrintAllShipments();
+            #endregion
 
-            // i. Call DeliveryHelper.PrintShipmentDetails() for each shipment.
+            #region f - Print the tracking status of every shipment
             PrintLine('=');
-            Console.WriteLine("Printing Using DeliveryHelper...");
+            Console.WriteLine("Tracking Status");
             Console.WriteLine();
-            DeliveryHelper.PrintShipmentDetails(standard);
-            Console.WriteLine();
-            DeliveryHelper.PrintShipmentDetails(express);
-            Console.WriteLine();
-            DeliveryHelper.PrintShipmentDetails(international);
-            Console.WriteLine();
+            center.PrintTrackingStatuses();
+            #endregion
 
-            // j. Demonstrate both versions of UpdateWeight() (method overloading).
+            #region g - Print the insurance cost of every shipment
             PrintLine('=');
-            Console.WriteLine("Updating Weight...");
+            Console.WriteLine("Insurance");
             Console.WriteLine();
-            Console.WriteLine($"Original Weight : {standard.Weight} KG");
+            DeliveryReport.PrintInsurance(standard);
+            DeliveryReport.PrintInsurance(express);
+            DeliveryReport.PrintInsurance(international);
+            #endregion
 
-            standard.UpdateWeight(5);                       // version 1
-            Console.WriteLine($"Updated Weight : {standard.Weight} KG");
+            #region h - ITrackable[] array
+            PrintLine('=');
+            Console.WriteLine("ITrackable[] Array");
+            Console.WriteLine();
+            ITrackable[] trackables = { standard, express, international };
+            foreach (ITrackable item in trackables)
+                Console.WriteLine(item.GetTrackingStatus());      // interface polymorphism
+            #endregion
 
-            standard.UpdateWeight(5, 0.5m);                 // version 2 (5 + 0.5 packing)
+            #region i - IInsurable[] array
+            PrintLine('=');
+            Console.WriteLine("IInsurable[] Array");
+            Console.WriteLine();
+            IInsurable[] insurables = { standard, express, international };
+            foreach (IInsurable item in insurables)
+                Console.WriteLine($"Insurance value: {item.CalculateInsurance():F2} EGP");
+            #endregion
+
+            #region Features from Assignment 03 (still working)
+            PrintLine('=');
+            Console.WriteLine("Assignment 03 features");
+            Console.WriteLine();
+
+            standard.UpdateWeight(5);
+            standard.UpdateWeight(5, 0.5m);
             Console.WriteLine($"Updated Weight After Packing : {standard.Weight} KG");
+            Console.WriteLine();
 
-            // k. Build a Shipment[] holding mixed types and print all of them in a loop.
+            new PriorityInternationalShipment("SH005", "Medicine", 1, 200,
+                new DeliveryAddress("Cairo", "Zamalek", 4), "France", 50).GenerateCustomsReport();
+            Console.WriteLine();
+
+            // Shipment is abstract now, so this line would NOT compile:
+            // Shipment s = new Shipment("SH999");   // error CS0144
+            #endregion
+
             PrintLine('=');
-            Console.WriteLine("Printing Using Shipment[]...");
-            Console.WriteLine();
-            Shipment[] shipments = { standard, express, international };
-            foreach (Shipment shipment in shipments)
-            {
-                shipment.PrintShipment();               // dynamic binding
-                Console.WriteLine();
-            }
-            PrintLine('=');
-
-            // l. Demonstrate the sealed class and the sealed method.
-            Console.WriteLine("Sealed Class & Sealed Method Demo");
-            Console.WriteLine();
-
-            CompletedShipment completed = new CompletedShipment(
-                "SH004", "Books", 2, 40, new DeliveryAddress("Cairo", "Nasr City", 9));
-            completed.PrintShipment();
-            Console.WriteLine();
-
-            PriorityInternationalShipment priority = new PriorityInternationalShipment(
-                "SH005", "Medicine", 1, 200, new DeliveryAddress("Cairo", "Zamalek", 4), "France", 50);
-            priority.GenerateCustomsReport();               // sealed override runs
-            Console.WriteLine();
-
-            // --- Uncommenting any of the following gives a COMPILE ERROR: ---
-            //
-            // 1) A sealed class cannot be inherited:
-            //    public class SpecialCompleted : CompletedShipment { }
-            //    // error CS0509: cannot derive from sealed type 'CompletedShipment'
-            //
-            // 2) A sealed method cannot be overridden again:
-            //    public class SuperPriority : PriorityInternationalShipment
-            //    {
-            //        public override void GenerateCustomsReport() { }
-            //        // error CS0239: cannot override inherited member because it is sealed
-            //    }
+            Console.WriteLine("Interface Polymorphism Demonstrated Successfully.");
 
             Console.ReadKey();
         }

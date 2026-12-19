@@ -1,21 +1,22 @@
-﻿using System;
+﻿using C50_GSat_OOP01;
+using System;
 
 namespace C50_GSat_OOP01
 {
     /// <summary>
-    /// Base class. Polymorphic members: ShipmentTypeName, EstimatedCost, PrintShipment().
-    /// COMPOSITION: a Shipment owns exactly one DeliveryAddress (Destination);
-    /// the address is a struct stored inside the shipment, so it cannot outlive it.
+    /// Abstract base class: it cannot be instantiated directly.
+    /// Each shipment type must implement EstimatedCost and PrintShipment().
     /// </summary>
-    public class Shipment
+    public abstract class Shipment
     {
-        // ---- private fields ----
+        #region Fields
         private string _trackingCode = "UNKNOWN";
         private string _description = "Unknown";
         private decimal _weight = 1;
         private decimal _deliveryFee = 50;
+        #endregion
 
-        // ---- properties ----
+        #region Properties
         public string TrackingCode
         {
             get { return _trackingCode; }
@@ -53,26 +54,28 @@ namespace C50_GSat_OOP01
 
         public DeliveryAddress Destination { get; set; }
 
-        // virtual: each child class can calculate its own cost
-        public virtual decimal EstimatedCost
-        {
-            get { return DeliveryFee + (Weight * 5); }
-        }
-
-        // virtual: the name shown in the printed output
         public virtual string ShipmentTypeName
         {
             get { return "Shipment"; }
         }
+        #endregion
 
-        // ---- constructors (overloading) ----
-        public Shipment(string trackingCode)
+        #region Abstract Members
+        // Each shipment type calculates its own estimated cost.
+        public abstract decimal EstimatedCost { get; }
+
+        // Each shipment type prints its own information.
+        public abstract void PrintShipment();
+        #endregion
+
+        #region Constructors
+        protected Shipment(string trackingCode)
             : this(trackingCode, "Unknown", 1, 50, new DeliveryAddress("Unknown", "Unknown", 0))
         {
         }
 
-        public Shipment(string trackingCode, string description, decimal weight,
-                        decimal deliveryFee, DeliveryAddress destination)
+        protected Shipment(string trackingCode, string description, decimal weight,
+                           decimal deliveryFee, DeliveryAddress destination)
         {
             if (IsValidText(trackingCode))
                 _trackingCode = trackingCode;
@@ -82,44 +85,38 @@ namespace C50_GSat_OOP01
             DeliveryFee = deliveryFee;
             Destination = destination;
         }
+        #endregion
 
-        // ---- methods ----
+        #region Public Methods
         public void UpdateDeliveryFee(decimal newFee)
         {
             if (newFee > 0)
                 DeliveryFee = newFee;
         }
 
-        // ---- Method Overloading: two versions of the weight-update method ----
-
-        // 1) Updates the shipment weight.
+        // Overload 1: updates the weight.
         public void UpdateWeight(decimal newWeight)
         {
             Weight = newWeight;
         }
 
-        // 2) Updates the shipment weight after adding the extra packing weight.
+        // Overload 2: updates the weight after adding the extra packing weight.
         public void UpdateWeight(decimal newWeight, decimal extraPackingWeight)
         {
             if (extraPackingWeight < 0)
-                return;                                  // invalid => keep previous value
+                return;
 
             Weight = newWeight + extraPackingWeight;
         }
+        #endregion
 
-        // virtual: every child class overrides it
-        public virtual void PrintShipment()
+        #region Protected Helpers
+        // DeliveryFee + (Weight x 5): reused by the child classes.
+        protected decimal CalculateBaseCost()
         {
-            Console.WriteLine(ShipmentTypeName);
-            Console.WriteLine();
-            PrintLine("Tracking Code", TrackingCode);
-            PrintLine("Description", Description);
-            PrintLine("Weight", $"{Weight} KG");
-            PrintLine("Delivery Fee", $"{DeliveryFee} EGP");
-            PrintLine("Estimated Cost", $"{EstimatedCost} EGP");
+            return DeliveryFee + (Weight * 5);
         }
 
-        // ---- helpers shared with the child classes ----
         protected static bool IsValidText(string value)
         {
             return !string.IsNullOrWhiteSpace(value);
@@ -129,5 +126,6 @@ namespace C50_GSat_OOP01
         {
             Console.WriteLine($"{label.PadRight(width)}: {value}");
         }
+        #endregion
     }
 }
