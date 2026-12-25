@@ -1,7 +1,7 @@
-﻿using C50_GSat_OOP01;
+﻿using C50_GSat_OOP05;
 using System;
 
-namespace C50_GSat_OOP01
+namespace C50_GSat_OOP05
 {
     /// <summary>
     /// Abstract base class: it cannot be instantiated directly.

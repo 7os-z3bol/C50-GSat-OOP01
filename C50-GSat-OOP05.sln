@@ -1,9 +1,9 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
-VisualStudioVersion = 17.14.37827.9 d17.14
+VisualStudioVersion = 17.14.37827.9
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "C50-GSat-OOP01", "C50-GSat-OOP01\C50-GSat-OOP01.csproj", "{F586483F-EB5F-4011-9E14-8C9ED248CD8B}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "C50-GSat-OOP05", "C50-GSat-OOP01\C50-GSat-OOP05.csproj", "{F586483F-EB5F-4011-9E14-8C9ED248CD8B}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution

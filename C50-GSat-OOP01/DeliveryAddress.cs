@@ -1,4 +1,4 @@
-﻿namespace C50_GSat_OOP01
+﻿namespace C50_GSat_OOP05
 {
     /// <summary>DeliveryAddress (struct) - COMPOSITION: each Shipment owns exactly one address.</summary>
     public struct DeliveryAddress

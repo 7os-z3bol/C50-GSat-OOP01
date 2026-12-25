@@ -1,7 +1,7 @@
-﻿using C50_GSat_OOP01;
+﻿using C50_GSat_OOP05;
 
-namespace C50_GSat_OOP01
-{
+namespace C50_GSat_OOP05
+{   
     /// <summary>Sealed class from Assignment 03 - now also implements the abstract members and interfaces.</summary>
     public sealed class CompletedShipment : Shipment, ITrackable, IInsurable
     {

@@ -1,6 +1,6 @@
 ﻿using System;
 
-namespace C50_GSat_OOP01
+namespace C50_GSat_OOP05
 {
     public class ExpressShipment : Shipment, ITrackable, IInsurable
     {
