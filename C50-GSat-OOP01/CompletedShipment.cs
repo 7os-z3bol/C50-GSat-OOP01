@@ -1,15 +1,17 @@
 ﻿using C50_GSat_OOP05;
+using System;
 
 namespace C50_GSat_OOP05
-{   
+{
     /// <summary>Sealed class from Assignment 03 - now also implements the abstract members and interfaces.</summary>
-    public sealed class CompletedShipment : Shipment, ITrackable, IInsurable
+    public sealed class CompletedShipment : Shipment, IInsurable
     {
         #region Constructors
         public CompletedShipment(string trackingCode, string description, decimal weight,
                                  decimal deliveryFee, DeliveryAddress destination)
             : base(trackingCode, description, weight, deliveryFee, destination)
         {
+            InitializeTrackingStatus("Delivered");
         }
         #endregion
 
@@ -34,13 +36,6 @@ namespace C50_GSat_OOP05
             PrintLine("Delivery Fee", $"{DeliveryFee} EGP");
             PrintLine("Estimated Cost", $"{EstimatedCost} EGP");
             PrintLine("Status", "Delivered");
-        }
-        #endregion
-
-        #region ITrackable Implementation
-        public string GetTrackingStatus()
-        {
-            return $"Shipment {TrackingCode} has been Delivered.";
         }
         #endregion
 

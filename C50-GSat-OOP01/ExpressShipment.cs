@@ -1,8 +1,9 @@
-﻿using System;
+﻿using C50_GSat_OOP05;
+using System;
 
 namespace C50_GSat_OOP05
 {
-    public class ExpressShipment : Shipment, ITrackable, IInsurable
+    public class ExpressShipment : Shipment, IInsurable
     {
         #region Fields
         private decimal _extraFee;
@@ -51,13 +52,6 @@ namespace C50_GSat_OOP05
             PrintLine("Delivery Fee", $"{DeliveryFee} EGP");
             PrintLine("Extra Fee", $"{ExtraFee} EGP");
             PrintLine("Estimated Cost", $"{EstimatedCost} EGP");
-        }
-        #endregion
-
-        #region ITrackable Implementation
-        public string GetTrackingStatus()
-        {
-            return $"Shipment {TrackingCode} is Out for Delivery.";
         }
         #endregion
 

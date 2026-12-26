@@ -3,7 +3,7 @@ using System;
 
 namespace C50_GSat_OOP05
 {
-    public class StandardShipment : Shipment, ITrackable, IInsurable
+    public class StandardShipment : Shipment, IInsurable
     {
         #region Constructors
         public StandardShipment(string trackingCode, string description, decimal weight,
@@ -33,13 +33,6 @@ namespace C50_GSat_OOP05
             PrintLine("Weight", $"{Weight} KG");
             PrintLine("Delivery Fee", $"{DeliveryFee} EGP");
             PrintLine("Estimated Cost", $"{EstimatedCost} EGP");
-        }
-        #endregion
-
-        #region ITrackable Implementation
-        public string GetTrackingStatus()
-        {
-            return $"Shipment {TrackingCode} is Ready.";
         }
         #endregion
 

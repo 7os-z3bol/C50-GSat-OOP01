@@ -4,11 +4,28 @@ using System;
 namespace C50_GSat_OOP05
 {
     /// <summary>
-    /// Abstract base class: it cannot be instantiated directly.
-    /// Each shipment type must implement EstimatedCost and PrintShipment().
+    /// Main part of the partial abstract Shipment class.
+    /// The tracking members live in Shipment.Tracking.cs.
     /// </summary>
-    public abstract class Shipment
+    public abstract partial class Shipment
     {
+        #region Static Members
+        // Shared by ALL shipment objects.
+        private static int TotalShipmentsCreated;
+
+        // Static constructor: runs automatically once, before the first use of Shipment.
+        static Shipment()
+        {
+            TotalShipmentsCreated = 0;
+            Console.WriteLine("Shipment System Initialized");
+        }
+
+        public static int GetTotalShipmentsCreated()
+        {
+            return TotalShipmentsCreated;
+        }
+        #endregion
+
         #region Fields
         private string _trackingCode = "UNKNOWN";
         private string _description = "Unknown";
@@ -52,6 +69,7 @@ namespace C50_GSat_OOP05
             }
         }
 
+        // DeliveryAddress is a reference type now (class).
         public DeliveryAddress Destination { get; set; }
 
         public virtual string ShipmentTypeName
@@ -61,10 +79,8 @@ namespace C50_GSat_OOP05
         #endregion
 
         #region Abstract Members
-        // Each shipment type calculates its own estimated cost.
         public abstract decimal EstimatedCost { get; }
 
-        // Each shipment type prints its own information.
         public abstract void PrintShipment();
         #endregion
 
@@ -83,24 +99,25 @@ namespace C50_GSat_OOP05
             Description = description;
             Weight = weight;
             DeliveryFee = deliveryFee;
-            Destination = destination;
+            Destination = destination ?? new DeliveryAddress("Unknown", "Unknown", 0);
+
+            // Every time a shipment is created, increment the shared counter.
+            TotalShipmentsCreated++;
         }
         #endregion
 
-        #region Public Methods
+        #region Public Methods (Assignments 01 - 04)
         public void UpdateDeliveryFee(decimal newFee)
         {
             if (newFee > 0)
                 DeliveryFee = newFee;
         }
 
-        // Overload 1: updates the weight.
         public void UpdateWeight(decimal newWeight)
         {
             Weight = newWeight;
         }
 
-        // Overload 2: updates the weight after adding the extra packing weight.
         public void UpdateWeight(decimal newWeight, decimal extraPackingWeight)
         {
             if (extraPackingWeight < 0)
@@ -110,8 +127,39 @@ namespace C50_GSat_OOP05
         }
         #endregion
 
+        #region Object Copying
+        // Creates a real, independent copy of the current shipment (deep copy).
+        public Shipment CopyShipment()
+        {
+            return DeepCopy();
+        }
+
+        // SHALLOW COPY: new Shipment object, but Destination still points to the SAME DeliveryAddress.
+        // (MemberwiseClone does not run a constructor, so the static counter is not incremented.)
+        public Shipment ShallowCopy()
+        {
+            return (Shipment)MemberwiseClone();
+        }
+
+        // DEEP COPY: new Shipment object AND a new DeliveryAddress object.
+        public Shipment DeepCopy()
+        {
+            Shipment copy = (Shipment)MemberwiseClone();
+            copy.Destination = new DeliveryAddress(Destination.City, Destination.Street, Destination.BuildingNumber);
+            return copy;
+        }
+        #endregion
+
+        #region Partial Method Implementation
+        // The declaration is in Shipment.Tracking.cs; the implementation is here.
+        // Both belong to the same Shipment class.
+        partial void OnTrackingStatusChanged(string newStatus)
+        {
+            Console.WriteLine($"Tracking status changed to: {newStatus}");
+        }
+        #endregion
+
         #region Protected Helpers
-        // DeliveryFee + (Weight x 5): reused by the child classes.
         protected decimal CalculateBaseCost()
         {
             return DeliveryFee + (Weight * 5);

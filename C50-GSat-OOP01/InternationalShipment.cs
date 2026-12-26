@@ -3,7 +3,7 @@ using System;
 
 namespace C50_GSat_OOP05
 {
-    public class InternationalShipment : Shipment, ITrackable, IInsurable
+    public class InternationalShipment : Shipment, IInsurable
     {
         #region Fields
         private string _destinationCountry = "Unknown";
@@ -77,13 +77,6 @@ namespace C50_GSat_OOP05
             Console.WriteLine($"Destination Country : {DestinationCountry}");
             Console.WriteLine($"Customs Fee         : {CustomsFee} EGP");
             Console.WriteLine("Status              : Standard customs processing");
-        }
-        #endregion
-
-        #region ITrackable Implementation
-        public string GetTrackingStatus()
-        {
-            return $"Shipment {TrackingCode} has been Delivered.";
         }
         #endregion
 
